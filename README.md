@@ -62,8 +62,8 @@ showpage
 You need [OCaml](https://ocaml.org/install) and `make`. [Ghostscript](https://ghostscript.com/) is needed to view the result and to run the tests.
 
 ```bash
-brew install ocaml ghostscript          # macOS
-sudo apt install ocaml-nox ghostscript  # Debian, Ubuntu
+brew install ocaml ghostscript      # macOS
+sudo apt install ocaml ghostscript  # Debian, Ubuntu
 ```
 
 ```bash
