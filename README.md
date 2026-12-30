@@ -9,7 +9,7 @@ A compiler written in OCaml that turns Mini-C, a small C-like language, into [Po
   <img src="docs/images/rectangles.png" alt="Nested and chained squares" width="200">
 </p>
 
-It started as a university project (third year of a computer science degree, 2023). The [assignment](docs/sujet.pdf) is in French. The original version is available in the [`rendu-2023`](https://github.com/LucasVbr/mini-c-to-postscript/releases/tag/rendu-2023) release. The code generation, missing at the time, was completed in December 2026.
+It started as a university project (third year of a computer science degree, 2023). The [assignment](docs/sujet.md) is in French. The original version is available in the [`rendu-2023`](https://github.com/LucasVbr/mini-c-to-postscript/releases/tag/rendu-2023) release. The code generation, missing at the time, was completed in December 2026.
 
 ## Example
 
