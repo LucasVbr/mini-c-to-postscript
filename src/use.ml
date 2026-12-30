@@ -12,13 +12,11 @@ open Instrs;;
 
 (* For using the parser:
 
-- Evaluate this file (use.ml)
-- parse "../Tests/progsimple.c" ;;
+- Run make, then evaluate this file (use.ml) from the src folder
+- parse "../examples/rectangles.c" ;;
 
 * For code generation:
 
-- Evaluate this file (use.ml)
-- run_test "../Tests/rectangles.c" "../Tests/rectangles.ps";;
+- Run make, then evaluate this file (use.ml) from the src folder
+- run_test "../examples/rectangles.c" "../rectangles.ps";;
 *)
-
-
