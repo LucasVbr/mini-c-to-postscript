@@ -3,10 +3,10 @@
 A compiler written in OCaml that turns Mini-C, a small C-like language, into [PostScript](https://en.wikipedia.org/wiki/PostScript), the stack-based language of printers.
 
 <p align="center">
-  <img src="docs/examples/tree.png" alt="Fractal tree" width="200">
-  <img src="docs/examples/sierpinski.png" alt="Sierpinski triangle" width="200">
-  <img src="docs/examples/spiral.png" alt="Colored spiral with text" width="200">
-  <img src="docs/examples/rectangles.png" alt="Nested and chained squares" width="200">
+  <img src="docs/images/tree.png" alt="Fractal tree" width="200">
+  <img src="docs/images/sierpinski.png" alt="Sierpinski triangle" width="200">
+  <img src="docs/images/spiral.png" alt="Colored spiral with text" width="200">
+  <img src="docs/images/rectangles.png" alt="Nested and chained squares" width="200">
 </p>
 
 It started as a university project (third year of a computer science degree, 2023). The [assignment](docs/sujet.pdf) is in French. The original version is available in the [`rendu-2023`](https://github.com/LucasVbr/mini-c-to-postscript/releases/tag/rendu-2023) release. The code generation, missing at the time, was completed in December 2026.
@@ -68,16 +68,17 @@ sudo apt install ocaml ghostscript  # Debian, Ubuntu
 
 ```bash
 make                                    # build the compiler
-./comp examples/tree.c tree.ps          # compile a program
+./build/comp examples/tree.c tree.ps     # compile a program
 ps2pdf tree.ps                          # convert the drawing to PDF
 ```
 
 | Command | Description |
 |---|---|
-| `make` | Build `./comp` |
+| `make` | Build the compiler, `build/comp` |
 | `make test` | Run the tests |
-| `make examples` | Draw all the examples as PDF files in `out/` |
-| `make clean` | Remove the generated files |
+| `make examples` | Draw all the examples as PDF files in `build/examples/` |
+| `make repl` | Try the functions of the compiler in the OCaml toplevel |
+| `make clean` | Remove `build/` |
 
 ## The language
 
@@ -104,12 +105,21 @@ error: program.c: in 'f': 'a' is of type int, not float
 
 | Step | File |
 |---|---|
+| Command line | `src/comp.ml`, `src/interf.ml` |
 | Lexical analysis (ocamllex) | `src/lexer.mll` |
 | Parsing (ocamlyacc) | `src/parser.mly` |
 | Syntax tree of the source | `src/lang.ml` |
 | Type checking | `src/typing.ml` |
 | Code generation | `src/gen.ml` |
 | PostScript instructions | `src/instrs.ml` |
+
+```
+src/        the compiler
+examples/   programs to compile
+tests/      typing tests, programs with a known result, programs with an error
+docs/       assignment and images
+build/      everything that is generated, ignored by Git
+```
 
 PostScript has no named parameters, only a stack. The compiler tracks the position of each parameter, so that `x` becomes `2 index`: copy the value found two places below the top. At the end, each function removes its parameters from the stack and leaves its result, just like native operators.
 

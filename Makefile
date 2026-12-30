@@ -1,32 +1,58 @@
-# The order of the files is important: each one uses the previous ones
-SOURCES = src/lang.ml src/parser.mli src/parser.ml src/lexer.ml src/typing.ml \
-          src/instrs.ml src/gen.ml src/interf.ml src/comp.ml
+# Everything that is generated goes to build/
 
-all: comp
+# The order of the modules is important: each one uses the previous ones
+MODULES = lang parser lexer typing instrs gen interf comp
+OBJECTS = $(MODULES:%=build/%.cmo)
 
-comp: $(SOURCES)
-	ocamlc -I src -o $@ $(SOURCES)
+OCAMLC = ocamlc -I build
 
-src/lexer.ml: src/lexer.mll
-	ocamllex -q $<
+all: build/comp
 
-src/parser.mli: src/parser.ml
+build/comp: $(OBJECTS)
+	$(OCAMLC) -o $@ $(OBJECTS)
 
-src/parser.ml: src/parser.mly
-	ocamlyacc $<
+build/%.cmo: src/%.ml
+	$(OCAMLC) -c -o $@ $<
 
-test: comp
+# Lexer and parser, generated from their description
+build/lexer.ml: src/lexer.mll | build
+	ocamllex -q -o $@ $<
+
+build/parser.ml: src/parser.mly | build
+	ocamlyacc -bbuild/parser $<
+
+build/parser.cmo: build/parser.ml build/lang.cmo
+	$(OCAMLC) -c build/parser.mli build/parser.ml
+
+build/lexer.cmo: build/lexer.ml build/parser.cmo
+	$(OCAMLC) -c build/lexer.ml
+
+build/lang.cmo: | build
+build/typing.cmo: build/lang.cmo
+build/instrs.cmo: build/lang.cmo
+build/gen.cmo: build/instrs.cmo
+build/interf.cmo: build/lexer.cmo build/typing.cmo build/gen.cmo
+build/comp.cmo: build/interf.cmo
+
+build:
+	mkdir -p $@
+
+test: all
 	./tests/run.sh
 
-# Draw the examples as PDF files, in out/
-examples: comp
-	@mkdir -p out
+# Draw the examples as PDF files, in build/examples/
+examples: all
+	@mkdir -p build/examples
 	@for file in examples/*.c; do \
-	  name=out/$$(basename $$file .c); \
-	  ./comp $$file $$name.ps && ps2pdf $$name.ps $$name.pdf || exit 1; \
+	  name=build/examples/$$(basename $$file .c); \
+	  ./build/comp $$file $$name.ps && ps2pdf $$name.ps $$name.pdf || exit 1; \
 	done
 
-clean:
-	rm -rf comp out src/lexer.ml src/parser.ml src/parser.mli src/*.cm[io] tests/*.cm[io]
+# Try the functions of the compiler in the OCaml toplevel
+repl: all
+	ocaml -I build -init src/repl.ml
 
-.PHONY: all test examples clean
+clean:
+	rm -rf build
+
+.PHONY: all test examples repl clean
