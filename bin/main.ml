@@ -1,4 +1,6 @@
-(* Main function and target of compilation in Makefile *)
+(* Command line *)
+
+open Minic
 
 let () =
   match Sys.argv with
@@ -8,5 +10,5 @@ let () =
        prerr_endline ("error: " ^ message);
        exit 1)
   | _ ->
-    prerr_endline "Run with:\n comp <input_filename> <output_filename>";
+    prerr_endline "Run with:\n minic <input_filename> <output_filename>";
     exit 2

@@ -1,7 +1,7 @@
 (* Tests of the typing functions, on abstract syntax *)
 
-open Lang
-open Typing
+open Minic.Lang
+open Minic.Typing
 
 let is_correct prog =
     try check_prog prog; true

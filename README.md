@@ -59,26 +59,26 @@ showpage
 
 ## Getting started
 
-You need [OCaml](https://ocaml.org/install) and `make`. [Ghostscript](https://ghostscript.com/) is needed to view the result and to run the tests.
+You need [OCaml](https://ocaml.org/install) and [Dune](https://dune.build/). [Ghostscript](https://ghostscript.com/) is needed to view the result and to run the tests.
 
 ```bash
-brew install ocaml ghostscript      # macOS
-sudo apt install ocaml ghostscript  # Debian, Ubuntu
+brew install ocaml dune ghostscript            # macOS
+sudo apt install ocaml ocaml-dune ghostscript  # Debian, Ubuntu
 ```
 
 ```bash
-make                                    # build the compiler
-./build/comp examples/tree.c tree.ps     # compile a program
-ps2pdf tree.ps                          # convert the drawing to PDF
+dune build                                    # build the compiler
+dune exec minic -- examples/tree.c tree.ps    # compile a program
+ps2pdf tree.ps                                # convert the drawing to PDF
 ```
 
 | Command | Description |
 |---|---|
-| `make` | Build the compiler, `build/comp` |
-| `make test` | Run the tests |
-| `make examples` | Draw all the examples as PDF files in `build/examples/` |
-| `make repl` | Try the functions of the compiler in the OCaml toplevel |
-| `make clean` | Remove `build/` |
+| `dune build` | Build the compiler |
+| `dune test` | Run the tests |
+| `dune build @examples` | Draw the examples as PDF files in `_build/default/examples/` |
+| `dune utop src` | Try the functions of the compiler (needs [utop](https://github.com/ocaml-community/utop)) |
+| `dune clean` | Remove the generated files |
 
 ## The language
 
@@ -105,7 +105,8 @@ error: program.c: in 'f': 'a' is of type int, not float
 
 | Step | File |
 |---|---|
-| Command line | `src/comp.ml`, `src/interf.ml` |
+| Command line | `bin/main.ml` |
+| Whole compilation | `src/interf.ml` |
 | Lexical analysis (ocamllex) | `src/lexer.mll` |
 | Parsing (ocamlyacc) | `src/parser.mly` |
 | Syntax tree of the source | `src/lang.ml` |
@@ -114,11 +115,11 @@ error: program.c: in 'f': 'a' is of type int, not float
 | PostScript instructions | `src/instrs.ml` |
 
 ```
-src/        the compiler
+bin/        the command line
+src/        the compiler, as a library
 examples/   programs to compile
 tests/      typing tests, programs with a known result, programs with an error
 docs/       assignment and images
-build/      everything that is generated, ignored by Git
 ```
 
 PostScript has no named parameters, only a stack. The compiler tracks the position of each parameter, so that `x` becomes `2 index`: copy the value found two places below the top. At the end, each function removes its parameters from the stack and leaves its result, just like native operators.

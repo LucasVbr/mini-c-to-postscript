@@ -13,7 +13,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: sudo apt-get update && sudo apt-get install -y ocaml ghostscript
-      - run: make
-      - run: make test
-      - run: make examples
+      - run: sudo apt-get update && sudo apt-get install -y ocaml ocaml-dune ghostscript
+      - run: dune build
+      - run: dune test
+      - run: dune build @examples
