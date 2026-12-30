@@ -1,0 +1,6 @@
+(library
+ (name minic))
+
+(ocamllex lexer)
+
+(ocamlyacc parser)

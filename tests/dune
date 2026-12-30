@@ -1,0 +1,17 @@
+; Typing functions, on abstract syntax
+
+(test
+ (name test_typing)
+ (libraries minic))
+
+; Whole programs, run with Ghostscript
+
+(rule
+ (alias runtest)
+ (deps
+  prelude.ps
+  (source_tree programs)
+  (source_tree errors)
+  (glob_files ../examples/*.c))
+ (action
+  (run sh %{dep:run.sh} %{bin:minic})))

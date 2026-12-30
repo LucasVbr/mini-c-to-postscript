@@ -1,17 +1,2 @@
-# Lib files
-src/lexer.ml
-src/parser.cmi
-src/parser.ml
-
-# Compiled files
-*.cmo
-*.mli
-src/**/*.cmi
-comp
-*/**/*.output
-
-# Tests out
-tests/out/
-
-# MacOS file
+/_build/
 .DS_Store

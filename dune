@@ -1,0 +1,7 @@
+; "dune build" only builds the compiler: the examples need Ghostscript
+
+(rule
+ (alias default)
+ (deps bin/main.exe)
+ (action
+  (progn)))

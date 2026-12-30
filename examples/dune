@@ -1,0 +1,39 @@
+; "dune build @examples" draws the examples, in _build/default/examples/
+
+(rule
+ (alias examples)
+ (deps rectangles.pdf sierpinski.pdf spiral.pdf tree.pdf)
+ (action
+  (progn)))
+
+(rule
+ (deps rectangles.c)
+ (targets rectangles.ps rectangles.pdf)
+ (action
+  (progn
+   (run minic rectangles.c rectangles.ps)
+   (run ps2pdf rectangles.ps rectangles.pdf))))
+
+(rule
+ (deps sierpinski.c)
+ (targets sierpinski.ps sierpinski.pdf)
+ (action
+  (progn
+   (run minic sierpinski.c sierpinski.ps)
+   (run ps2pdf sierpinski.ps sierpinski.pdf))))
+
+(rule
+ (deps spiral.c)
+ (targets spiral.ps spiral.pdf)
+ (action
+  (progn
+   (run minic spiral.c spiral.ps)
+   (run ps2pdf spiral.ps spiral.pdf))))
+
+(rule
+ (deps tree.c)
+ (targets tree.ps tree.pdf)
+ (action
+  (progn
+   (run minic tree.c tree.ps)
+   (run ps2pdf tree.ps tree.pdf))))
