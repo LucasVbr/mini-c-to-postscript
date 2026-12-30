@@ -1,6 +1,6 @@
-# PostScript Compiler
+# Mini-C to PostScript
 
-A compiler written in OCaml that turns **Cps**, a small C-like language, into [PostScript](https://en.wikipedia.org/wiki/PostScript), the stack-based language of printers.
+A compiler written in OCaml that turns Mini-C, a small C-like language, into [PostScript](https://en.wikipedia.org/wiki/PostScript), the stack-based language of printers.
 
 <p align="center">
   <img src="docs/examples/tree.png" alt="Fractal tree" width="200">
@@ -9,7 +9,7 @@ A compiler written in OCaml that turns **Cps**, a small C-like language, into [P
   <img src="docs/examples/rectangles.png" alt="Nested and chained squares" width="200">
 </p>
 
-It started as a university project (third year of a computer science degree, 2023). The [assignment](docs/sujet.pdf) is in French. The code generation, missing at the time, was completed in December 2026.
+It started as a university project (third year of a computer science degree, 2023). The [assignment](docs/sujet.pdf) is in French. The original version is available in the [`rendu-2023`](https://github.com/LucasVbr/mini-c-to-postscript/releases/tag/rendu-2023) release. The code generation, missing at the time, was completed in December 2026.
 
 ## Example
 
@@ -80,6 +80,8 @@ ps2pdf tree.ps                          # convert the drawing to PDF
 | `make clean` | Remove the generated files |
 
 ## The language
+
+Mini-C is called "Cps" in the assignment.
 
 - **Types**: `int`, `float`, `bool`, `string`, `lit` (PostScript names such as `/Helvetica`) and `void`.
 - **Operators**: as in OCaml, `+ - * / %` are for integers and `+. -. *. /.` for floats. There is no implicit conversion. Comparisons, `&&`, `||` and `? :` work as in C.
